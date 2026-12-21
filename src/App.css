@@ -47,6 +47,18 @@
   transform: translateY(-2px);
 }
 
+/* Secondary button on dark-green "ink" panels */
+.btn--ink {
+  background: transparent;
+  color: var(--ink-text);
+  border-color: var(--ink-border);
+}
+.btn--ink:hover {
+  background: rgba(242, 248, 244, 0.08);
+  border-color: rgba(242, 248, 244, 0.32);
+  transform: translateY(-2px);
+}
+
 /* White button for use on dark-green "ink" panels */
 .btn--light {
   background: #ffffff;

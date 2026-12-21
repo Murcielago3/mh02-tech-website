@@ -88,6 +88,7 @@ main {
 
   --navbar-height: 72px;
   --maxw: 1180px;
+  --gutter: var(--space-xl);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -132,8 +133,8 @@ main {
 .container {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding-left: var(--space-xl);
-  padding-right: var(--space-xl);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 /* Monospace technical eyebrow label, e.g. "[ 01 / PLATFORM ]" */
@@ -161,9 +162,10 @@ main {
   font-weight: 560;
   font-variation-settings: 'opsz' 100;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.04;
   color: var(--text);
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  text-wrap: balance;
 }
 .section-title em {
   font-family: var(--font-accent);
@@ -191,5 +193,5 @@ main {
 }
 
 @media (max-width: 768px) {
-  .container { padding-left: var(--space-md); padding-right: var(--space-md); }
+  :root { --gutter: var(--space-md); }
 }

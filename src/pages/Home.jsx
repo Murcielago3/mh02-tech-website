@@ -144,7 +144,7 @@ const TourSection = () => {
   return (
     <section className="section tour" id="tour">
       <div className="container">
-        <motion.div className="section__head" {...fadeUp}>
+        <motion.div className="section__head section__head--split" {...fadeUp}>
           <h2 className="section-title">See it for yourself.<br /><em>This is the real thing.</em></h2>
           <p className="section__lead">
             Not a mockup. Pick a section in the sidebar, or hit <b>PLAY TOUR</b> and
@@ -251,12 +251,17 @@ export default function Home({ introDone = true }) {
                 <span className="btn__pulse" /> Try the live tour
               </a>
             </div>
-
-            <p className="hero__maker mono">
-              Built by an architect. For architects - From someone who's sat in your chair.
-            </p>
           </motion.div>
         </div>
+
+        <motion.p
+          className="hero__maker mono"
+          initial={{ opacity: 0 }}
+          animate={introDone ? { opacity: 1 } : {}}
+          transition={{ duration: 0.9, ease: 'easeOut', delay: 0.5 }}
+        >
+          Built by an architect. For architects - From someone who's sat in your chair.
+        </motion.p>
       </section>
 
       {/* ──────────── SCROLL MARQUEE (right below hero) ────────── */}
@@ -265,7 +270,7 @@ export default function Home({ introDone = true }) {
       {/* ───────────────────────── PAINS ──────────────────────── */}
       <section className="section pains" id="why">
         <div className="container">
-          <motion.div className="section__head" {...fadeUp}>
+          <motion.div className="section__head section__head--wide" {...fadeUp}>
             <h2 className="section-title">Your team is fine.<br /><em>Your tools are the problem.</em></h2>
           </motion.div>
           <div className="pains__grid">
@@ -287,12 +292,17 @@ export default function Home({ introDone = true }) {
       {/* ──────────────────────── PLATFORM ────────────────────── */}
       <section className="section platform" id="platform">
         <div className="container">
-          <motion.div className="section__head" {...fadeUp}>
+          <motion.div className="section__head section__head--split" {...fadeUp}>
             <h2 className="section-title">Six modules.<br /><em>One source of truth.</em></h2>
-            <p className="section__lead">
-              When someone approves a timesheet, it updates the project stats, shows up on the
-              invoice, and notifies the right people in Slack. Nobody has to copy anything anywhere.
-            </p>
+            <div className="section__aside">
+              <p className="section__lead">
+                When someone approves a timesheet, it updates the project stats, shows up on the
+                invoice, and notifies the right people in Slack. Nobody has to copy anything anywhere.
+              </p>
+              <Link to="/product" className="btn btn--ghost">
+                Full platform deep dive <IconArrow width={16} height={16} />
+              </Link>
+            </div>
           </motion.div>
 
           <div className="cap-grid">
@@ -315,12 +325,6 @@ export default function Home({ introDone = true }) {
               );
             })}
           </div>
-
-          <motion.div className="platform-more" {...fadeUp}>
-            <Link to="/product" className="btn btn--ghost">
-              Full platform deep dive <IconArrow width={16} height={16} />
-            </Link>
-          </motion.div>
         </div>
       </section>
 
@@ -330,7 +334,8 @@ export default function Home({ introDone = true }) {
       {/* ─────────────────────── AUTOMATION ───────────────────── */}
       <section className="section autom" id="automation">
         <div className="container">
-          <motion.div className="section__head" {...fadeUp}>
+          <div className="autom__panel">
+          <motion.div className="section__head section__head--split" {...fadeUp}>
             <h2 className="section-title">Set it up once.<br /><em>It handles the rest.</em></h2>
             <p className="section__lead">
               Reminders go out on Sunday. Reports land on the 1st. Approvals and rejections
@@ -351,13 +356,14 @@ export default function Home({ introDone = true }) {
               </motion.div>
             ))}
           </div>
+          </div>
         </div>
       </section>
 
       {/* ──────────────────── SECURITY / TRUST ────────────────── */}
       <section className="section trust" id="trust">
         <div className="container">
-          <motion.div className="section__head" {...fadeUp}>
+          <motion.div className="section__head section__head--wide" {...fadeUp}>
             <h2 className="section-title">This is your operations data.<br /><em>We take that seriously.</em></h2>
           </motion.div>
           <div className="trust__grid">
@@ -383,7 +389,7 @@ export default function Home({ introDone = true }) {
       </section>
 
       {/* ────────────────────── HOW IT WORKS ──────────────────── */}
-      <section className="section" id="how">
+      <section className="section how" id="how">
         <div className="container">
           <motion.div className="section__head" {...fadeUp}>
             <h2 className="section-title">Up and running <em>in a week.</em></h2>
@@ -458,7 +464,7 @@ export default function Home({ introDone = true }) {
                 </a>
               </Magnet>
               <Magnet padding={50} strength={0.3}>
-                <Link to="/contact" className="btn btn--light btn--lg">
+                <Link to="/contact" className="btn btn--ink btn--lg">
                   Contact Us
                 </Link>
               </Magnet>
