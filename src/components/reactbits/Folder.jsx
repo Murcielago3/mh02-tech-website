@@ -19,7 +19,7 @@ const darkenColor = (hex, percent) => {
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
 };
 
-const Folder = ({ color = '#5227FF', size = 1, items = [], className = '' }) => {
+const Folder = ({ color = '#5227FF', size = 1, items = [], label = null, className = '' }) => {
   const maxItems = 3;
   const papers = items.slice(0, maxItems);
 
@@ -109,7 +109,7 @@ const Folder = ({ color = '#5227FF', size = 1, items = [], className = '' }) => 
             </div>
           ))}
           <div className="folder__front"></div>
-          <div className="folder__front right"></div>
+          <div className="folder__front right">{label}</div>
         </div>
       </div>
     </div>

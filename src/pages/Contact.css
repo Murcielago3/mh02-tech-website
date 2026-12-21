@@ -1,143 +1,222 @@
 /* ────────────────────── CONTACT PAGE ────────────────────── */
 .contact-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--navbar-height) + var(--space-2xl)) var(--space-xl) var(--space-4xl);
+  padding: calc(var(--navbar-height) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(4rem, 8vw, 7rem);
   background: var(--bg);
 }
 
-.contact__wrap {
-  width: 100%;
-  max-width: 1000px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4xl);
+/* ── Header: title left, intro + direct email right ─────────── */
+.cpage__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl) clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
-
-.contact__header {
-  text-align: center;
-}
-
 .contact-page__title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
   font-weight: 560;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   color: var(--text);
-  margin-bottom: var(--space-md);
 }
-
 .contact-page__title em {
+  display: block;
   font-family: var(--font-accent);
   font-style: italic;
   font-weight: 460;
+  font-size: 1.06em;
+  color: var(--green);
+}
+.cpage__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+.contact-page__lead {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+.cpage__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--green-line);
+  font-size: 0.86rem;
+  color: var(--green-deep);
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.cpage__mail:hover { color: var(--green); border-color: var(--green); }
+
+/* ── The desk: ink drafting surface the folder sits on ───────── */
+.desk {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 640px;
+  padding: 0 var(--space-xl) 4.5rem;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 100%, rgba(111, 224, 172, 0.16), transparent 70%),
+    var(--green-ink);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(13, 53, 36, 0.45);
+}
+/* blueprint grid, fading toward the edges */
+.desk__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(111, 224, 172, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 224, 172, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 55%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 55%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+.desk__ghost {
+  position: absolute;
+  right: -0.04em;
+  bottom: -0.22em;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 22vw, 18rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 248, 244, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+.desk__hint {
+  position: absolute;
+  top: 1.75rem;
+  left: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-text-secondary);
+}
+.desk__hint i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #6fe0ac;
+  box-shadow: 0 0 8px #6fe0ac;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.desk__folder {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 30px 40px rgba(4, 20, 12, 0.45));
+}
+.desk .folder:focus-visible { outline-color: #6fe0ac; }
+
+/* ── Label stuck on the folder front ─────────────────────────── */
+.folder-label {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.9rem 1.6rem;
+  background: #f2f8f4;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(13, 53, 36, 0.15), 0 8px 20px -8px rgba(13, 53, 36, 0.4);
+  pointer-events: none;
+}
+.folder-label__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--green-ink);
+  white-space: nowrap;
+}
+.folder-label__sub {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--green);
 }
 
-.contact-page__lead {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.contact__folder-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 50px;
-  height: 400px;
-}
-
+/* ── Business cards ──────────────────────────────────────────── */
 .contact-paper {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 32px 36px;
-  color: #1a1a1a;
-  box-sizing: border-box;
+  padding: 18px 22px 20px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(33, 122, 82, 0.07), transparent 70%),
+    #ffffff;
+  border-top: 3px solid var(--green);
+  color: var(--text);
 }
-
-.cp-header {
+.cp-top {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: auto;
 }
-
-.cp-role {
-  font-size: 11px;
-  color: var(--green);
-  letter-spacing: 0.15em;
+.cp-logo { width: 22px; height: 22px; object-fit: contain; }
+.cp-brand {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
-
 .cp-name {
-  font-family: var(--font-sans);
-  font-size: 26px;
-  font-weight: 600;
-  margin: 0;
-  color: #0d0d0d;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 560;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
-
-.cp-divider {
-  width: 100%;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.08);
-  margin: 24px 0;
-}
-
 .cp-links {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
 }
-
 .cp-links a {
-  font-size: 15px;
-  font-family: var(--font-sans);
-  color: #4a4a4a;
-  text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
-
-.cp-links a:hover {
-  color: #000;
-  transform: translateX(4px);
-}
-
-.cp-links a svg {
-  color: var(--green-ink);
-}
+.cp-links a:hover { color: var(--green-deep); transform: translateX(3px); }
+.cp-links a svg { color: var(--green); flex-shrink: 0; }
 
 /* ─────────────────────────── RESPONSIVE ─────────────────────── */
-@media (max-width: 768px) {
-  .contact-page__title {
-    font-size: clamp(2rem, 8vw, 2.5rem);
-  }
-
-  .contact__wrap { gap: var(--space-2xl); }
-
-  /* Papers stack upward on mobile (see Folder.css), so give them headroom
-     instead of scaling the whole widget down */
-  .contact__folder-wrap {
-    margin-top: 200px;
-    height: auto;
-    padding-bottom: var(--space-xl);
-  }
-
-  .contact-paper { padding: 20px 22px; }
-  .cp-name { font-size: 19px; }
-  .cp-divider { margin: 14px 0; }
-  .cp-links { gap: 10px; }
-  .cp-links a { font-size: 13.5px; gap: 9px; }
+@media (max-width: 860px) {
+  .cpage__head { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 640px) {
+  /* Folder.css stacks the cards upward on phones - give them headroom */
+  .desk { min-height: 760px; padding: 0 var(--space-md) 3rem; }
+  .desk__hint { left: 1.25rem; top: 1.25rem; font-size: 0.66rem; }
+  .folder-label { padding: 0.7rem 1.2rem; }
+  .folder-label__title { font-size: 0.95rem; }
+  .contact-paper { padding: 14px 18px 16px; }
+  .cp-name { font-size: 1.1rem; margin-bottom: 9px; }
+  .cp-links { gap: 6px; padding-top: 9px; }
+  .cp-links a { font-size: 12.5px; gap: 8px; }
 }
