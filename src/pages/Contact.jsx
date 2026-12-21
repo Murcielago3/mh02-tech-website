@@ -74,7 +74,6 @@ export default function Contact() {
           transition={{ ...fadeUp.transition, delay: 0.12 }}
         >
           <div className="desk__grid" aria-hidden="true" />
-          <span className="desk__ghost" aria-hidden="true">MH02</span>
 
           <div className="desk__folder">
             <Folder

@@ -76,8 +76,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Full-width wordmark, cropped by the bottom edge */}
-        <div className="foot__ghost" aria-hidden="true">MH02</div>
       </footer>
     </>
   );

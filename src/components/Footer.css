@@ -19,7 +19,7 @@
   z-index: 1;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: clamp(3.5rem, 6vw, 5rem) var(--gutter) 0;
+  padding: clamp(3.5rem, 6vw, 5rem) var(--gutter) var(--space-xl);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   grid-template-areas:
@@ -54,11 +54,11 @@
 }
 .foot__cta-mail {
   min-width: 0;
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 460;
-  font-size: clamp(1.7rem, 4.6vw, 3.8rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.6vw, 3rem);
   line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--ink-text);
   overflow-wrap: anywhere;
   transition: color var(--transition-base);
@@ -96,10 +96,10 @@
 .foot__brand { display: inline-flex; align-items: center; gap: 0.85rem; }
 .foot__logo { width: 40px; height: 40px; object-fit: contain; border-radius: 4px; }
 .foot__ident-name {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1;
   color: var(--ink-text);
 }
 .foot__status {
@@ -156,22 +156,6 @@
   color: rgba(185, 207, 194, 0.55);
 }
 
-/* ── Wordmark band ──────────────────────────────────────────── */
-.foot__ghost {
-  position: relative;
-  margin-top: clamp(1rem, 2vw, 1.5rem);
-  margin-bottom: -0.2em;
-  font-family: var(--font-display);
-  font-size: clamp(6rem, 21vw, 19rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  text-align: center;
-  color: rgba(242, 248, 244, 0.05);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
 /* ─────────────────────────── RESPONSIVE ─────────────────────── */
 @media (max-width: 860px) {
   .foot__inner {
@@ -190,7 +174,7 @@
 }
 @media (max-width: 768px) {
   .foot__cta-line { gap: 1rem; }
-  .foot__cta-mail { font-size: clamp(1.15rem, 5.3vw, 1.7rem); overflow-wrap: normal; white-space: nowrap; }
+  .foot__cta-mail { font-size: clamp(0.95rem, 4.4vw, 1.4rem); overflow-wrap: normal; white-space: nowrap; }
   .foot__cta-arrow { width: 2.75rem; height: 2.75rem; }
   .foot__grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-lg); }
   .foot__fine { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
