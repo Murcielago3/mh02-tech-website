@@ -7,6 +7,7 @@ import {
   IconShield, IconBolt, IconLayers, IconArrow, IconDatabase,
 } from '../components/Icons.jsx';
 import AppFrame from '../components/AppFrame/AppFrame.jsx';
+import LiveDemo, { DEMO_URL } from '../components/LiveDemo/LiveDemo.jsx';
 import { SCREENS } from '../data/screens.js';
 import useSeo from '../hooks/useSeo.js';
 import './Home.css';
@@ -139,7 +140,16 @@ const FaqItem = ({ q, a, open, onToggle }) => (
 /* ─── Live tour section ──────────────────────────────────────── */
 const TourSection = () => {
   const [activeId, setActiveId] = useState(SCREENS[0].id);
+  const [live, setLive] = useState(false);
   const active = SCREENS.find((s) => s.id === activeId) || SCREENS[0];
+
+  /* A desktop app scaled into a phone screen is unusable, so small screens
+     open the demo in its own tab instead of embedding it. */
+  const launch = (e) => {
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+    e.preventDefault();
+    setLive(true);
+  };
 
   return (
     <section className="section tour" id="tour">
@@ -147,11 +157,32 @@ const TourSection = () => {
         <motion.div className="section__head section__head--center" {...fadeUp}>
           <h2 className="section-title">See it for yourself.<br /><em>This is the real thing.</em></h2>
           <p className="section__lead">
-            Not a mockup. Pick a section in the sidebar, or hit <b>PLAY TOUR</b> and
-            watch it walk through the product.
+            Take the quick tour below, or launch the real app. It runs right here in your
+            browser on sample data, signed in as an admin. No sign-up.
           </p>
+          {!live && <div className="tour__launch">
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary"
+              onClick={launch}
+            >
+              <span className="btn__pulse" /> Launch the live demo
+            </a>
+          </div>}
         </motion.div>
 
+        {live ? (
+          <motion.div
+            className="tour__live"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <LiveDemo onClose={() => setLive(false)} />
+          </motion.div>
+        ) : (
         <motion.div className="tour__grid" {...fadeUp}>
           <div className="tour__copy">
             <AnimatePresence mode="wait">
@@ -184,6 +215,7 @@ const TourSection = () => {
             />
           </div>
         </motion.div>
+        )}
       </div>
     </section>
   );
