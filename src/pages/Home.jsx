@@ -6,9 +6,7 @@ import {
   IconClock, IconReceipt, IconBell, IconChart, IconUsers, IconTerminal,
   IconShield, IconBolt, IconLayers, IconArrow, IconDatabase,
 } from '../components/Icons.jsx';
-import AppFrame from '../components/AppFrame/AppFrame.jsx';
 import { DEMO_URL, DEMO_HOST, DEMO_EMAIL } from '../data/demo.js';
-import { SCREENS } from '../data/screens.js';
 import useSeo from '../hooks/useSeo.js';
 import './Home.css';
 
@@ -184,59 +182,21 @@ const DemoPass = () => {
 };
 
 /* ─── Live tour section ──────────────────────────────────────── */
-const TourSection = () => {
-  const [activeId, setActiveId] = useState(SCREENS[0].id);
-  const active = SCREENS.find((s) => s.id === activeId) || SCREENS[0];
-
-  return (
+const TourSection = () => (
     <section className="section tour" id="tour">
       <div className="container">
         <motion.div className="section__head section__head--center" {...fadeUp}>
           <h2 className="section-title">See it for yourself.<br /><em>This is the real thing.</em></h2>
           <p className="section__lead">
             The full app is open to try, with a studio's worth of sample data already in it.
-            Sign in below, or take the quick tour first.
+            Sign in below and click around.
           </p>
         </motion.div>
 
         <DemoPass />
-
-        <motion.div className="tour__grid" {...fadeUp}>
-          <div className="tour__copy">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="tour__inner"
-              >
-                <h3 className="tour__title">{active.title}</h3>
-                <p className="tour__desc">{active.caption}</p>
-
-                <div className="tour__meta mono">
-                  <span>{active.url}</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="tour__frame">
-            <AppFrame
-              screens={SCREENS}
-              activeId={activeId}
-              onChange={setActiveId}
-              showTour
-              showHotspots
-              autoStart={false}
-            />
-          </div>
-        </motion.div>
       </div>
     </section>
-  );
-};
+);
 
 /* ═══════════════════════════ Page ═══════════════════════════ */
 export default function Home({ introDone = true }) {

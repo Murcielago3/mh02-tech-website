@@ -283,14 +283,6 @@
 
 /* ─────────────────────────── TOUR ───────────────────────────── */
 .tour { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.tour__grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: start;
-}
-.tour__copy { position: sticky; top: calc(var(--navbar-height) + 2rem); padding-top: 1.5rem; }
-.tour__inner { display: flex; flex-direction: column; gap: 1rem; }
 
 /* ── Demo pass: credentials + hand-off to the standalone demo ── */
 .pass {
@@ -301,7 +293,7 @@
     "note  note  note";
   align-items: center;
   gap: 1.5rem clamp(1.5rem, 3.5vw, 3rem);
-  margin: 0 auto clamp(4rem, 7vw, 6rem);
+  margin: 0 auto;
   padding: 1.75rem clamp(1.5rem, 3vw, 2.25rem);
   background: #ffffff;
   border: 1px solid var(--border);
@@ -367,40 +359,6 @@
   color: var(--text-muted);
   text-align: center;
 }
-.tour__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  color: var(--green-bright);
-}
-.tour__eyebrow i {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--green-bright);
-  box-shadow: 0 0 8px var(--green-bright);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-.tour__title {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 560;
-  letter-spacing: -0.015em;
-  color: var(--text);
-  line-height: 1.15;
-}
-.tour__desc { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; }
-.tour__meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-}
-
 /* ────────────── AUTOMATION - deep green ink panel ───────────── */
 .autom__panel {
   position: relative;
@@ -700,8 +658,6 @@
 
 /* ─────────────────────────── RESPONSIVE ─────────────────────── */
 @media (max-width: 1024px) {
-  .tour__grid { grid-template-columns: 1fr; }
-  .tour__copy { position: static; padding-top: 0; }
   .cap-grid { grid-template-columns: repeat(2, 1fr); }
   .pains__grid, .trust__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -757,7 +713,6 @@
 
   .proc__title { white-space: normal !important; }
 
-  .tour__title { font-size: 1.45rem; }
 
   .faq__q { font-size: 0.96rem; gap: 0.9rem; }
 
