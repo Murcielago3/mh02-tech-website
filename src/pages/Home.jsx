@@ -7,7 +7,8 @@ import {
   IconShield, IconBolt, IconLayers, IconArrow, IconDatabase,
 } from '../components/Icons.jsx';
 import AppFrame from '../components/AppFrame/AppFrame.jsx';
-import LiveDemo, { DEMO_URL } from '../components/LiveDemo/LiveDemo.jsx';
+import LiveDemo from '../components/LiveDemo/LiveDemo.jsx';
+import { DEMO_URL } from '../data/demo.js';
 import { SCREENS } from '../data/screens.js';
 import useSeo from '../hooks/useSeo.js';
 import './Home.css';

@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { DEMO_URL } from '../../data/demo.js';
 import './LiveDemo.css';
 
-export const DEMO_ORIGIN = import.meta.env.VITE_DEMO_ORIGIN || 'https://demo-dashboard.studiomh02.com';
-/* `?as=admin` signs the visitor straight in as the seeded admin (see the
-   demo repo's router), so nobody has to type credentials. */
-export const DEMO_URL = `${DEMO_ORIGIN}/#/login?as=admin`;
 
 /* The app's sidebar layout needs a desktop-width viewport, so the iframe is
    always rendered at this size and scaled down to fit the column. */
