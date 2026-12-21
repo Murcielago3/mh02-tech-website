@@ -95,23 +95,6 @@
   pointer-events: none;
   user-select: none;
 }
-.desk__hint {
-  position: absolute;
-  top: 1.75rem;
-  left: 2rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-text-secondary);
-}
-.desk__hint i {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: #6fe0ac;
-  box-shadow: 0 0 8px #6fe0ac;
-  animation: pulse-dot 2s ease-in-out infinite;
-}
 .desk__folder {
   position: relative;
   z-index: 1;
@@ -212,7 +195,6 @@
 @media (max-width: 640px) {
   /* Folder.css stacks the cards upward on phones - give them headroom */
   .desk { min-height: 760px; padding: 0 var(--space-md) 3rem; }
-  .desk__hint { left: 1.25rem; top: 1.25rem; font-size: 0.66rem; }
   .folder-label { padding: 0.7rem 1.2rem; }
   .folder-label__title { font-size: 0.95rem; }
   .contact-paper { padding: 14px 18px 16px; }

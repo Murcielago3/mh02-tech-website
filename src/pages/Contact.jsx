@@ -75,7 +75,6 @@ export default function Contact() {
         >
           <div className="desk__grid" aria-hidden="true" />
           <span className="desk__ghost" aria-hidden="true">MH02</span>
-          <span className="desk__hint mono"><i /> Click the folder to pull out a card</span>
 
           <div className="desk__folder">
             <Folder
