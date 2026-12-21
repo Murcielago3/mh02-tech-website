@@ -7,8 +7,7 @@ import {
   IconShield, IconBolt, IconLayers, IconArrow, IconDatabase,
 } from '../components/Icons.jsx';
 import AppFrame from '../components/AppFrame/AppFrame.jsx';
-import LiveDemo from '../components/LiveDemo/LiveDemo.jsx';
-import { DEMO_URL } from '../data/demo.js';
+import { DEMO_URL, DEMO_HOST, DEMO_EMAIL } from '../data/demo.js';
 import { SCREENS } from '../data/screens.js';
 import useSeo from '../hooks/useSeo.js';
 import './Home.css';
@@ -138,19 +137,56 @@ const FaqItem = ({ q, a, open, onToggle }) => (
   </div>
 );
 
+/* ─── Demo pass: hands visitors off to the standalone demo app ── */
+const DemoPass = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(DEMO_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* clipboard blocked - the email is still selectable */ }
+  };
+
+  return (
+    <motion.div className="pass" {...fadeUp}>
+      <div className="pass__intro">
+        <span className="pass__status mono"><i /> Live demo</span>
+        <span className="pass__host mono">{DEMO_HOST}</span>
+      </div>
+
+      <dl className="pass__creds">
+        <div className="pass__field">
+          <dt>Email</dt>
+          <dd>
+            <span className="pass__value mono">{DEMO_EMAIL}</span>
+            <button type="button" className="pass__copy mono" onClick={copy} aria-live="polite">
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </dd>
+        </div>
+        <div className="pass__field">
+          <dt>Password</dt>
+          <dd><span className="pass__value pass__value--soft">Anything works</span></dd>
+        </div>
+      </dl>
+
+      <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn btn--primary pass__cta">
+        Open the demo <IconArrow width={18} height={18} />
+      </a>
+
+      <p className="pass__note">
+        Runs in your browser on sample data, so click anything. Switch between Admin, PM and
+        Employee from the pill in the bottom-right corner.
+      </p>
+    </motion.div>
+  );
+};
+
 /* ─── Live tour section ──────────────────────────────────────── */
 const TourSection = () => {
   const [activeId, setActiveId] = useState(SCREENS[0].id);
-  const [live, setLive] = useState(false);
   const active = SCREENS.find((s) => s.id === activeId) || SCREENS[0];
-
-  /* A desktop app scaled into a phone screen is unusable, so small screens
-     open the demo in its own tab instead of embedding it. */
-  const launch = (e) => {
-    if (window.matchMedia('(max-width: 900px)').matches) return;
-    e.preventDefault();
-    setLive(true);
-  };
 
   return (
     <section className="section tour" id="tour">
@@ -158,32 +194,13 @@ const TourSection = () => {
         <motion.div className="section__head section__head--center" {...fadeUp}>
           <h2 className="section-title">See it for yourself.<br /><em>This is the real thing.</em></h2>
           <p className="section__lead">
-            Take the quick tour below, or launch the real app. It runs right here in your
-            browser on sample data, signed in as an admin. No sign-up.
+            The full app is open to try, with a studio's worth of sample data already in it.
+            Sign in below, or take the quick tour first.
           </p>
-          {!live && <div className="tour__launch">
-            <a
-              href={DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary"
-              onClick={launch}
-            >
-              <span className="btn__pulse" /> Launch the live demo
-            </a>
-          </div>}
         </motion.div>
 
-        {live ? (
-          <motion.div
-            className="tour__live"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <LiveDemo onClose={() => setLive(false)} />
-          </motion.div>
-        ) : (
+        <DemoPass />
+
         <motion.div className="tour__grid" {...fadeUp}>
           <div className="tour__copy">
             <AnimatePresence mode="wait">
@@ -216,7 +233,6 @@ const TourSection = () => {
             />
           </div>
         </motion.div>
-        )}
       </div>
     </section>
   );
