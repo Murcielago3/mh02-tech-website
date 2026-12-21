@@ -2,17 +2,27 @@
 .home { position: relative; }
 
 .section {
-  padding: clamp(5rem, 8.5vw, 7.5rem) 0;
+  padding: clamp(6rem, 10vw, 8.5rem) 0;
   position: relative;
 }
 .section__head {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  gap: 1.5rem;
+  margin-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
   max-width: 780px;
 }
 .section__head--wide { max-width: 980px; }
+/* One idea at a time: centred headline, quiet supporting line */
+.section__head--center {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  text-align: center;
+}
+.section__head--center .section__lead { max-width: 52ch; }
+.section__head--center .section__aside { align-items: center; padding-bottom: 0; }
 /* Heading left, supporting copy right and bottom-aligned to the title */
 .section__head--split {
   max-width: none;
@@ -191,56 +201,42 @@
 
 /* ─────────────────────────── PAINS ──────────────────────────── */
 /* Each pain reads left-to-right as one row: problem → detail → fix */
-.pains { padding-bottom: clamp(3rem, 5vw, 4rem); }
 .pains__grid {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem);
 }
 .pain-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(1.5rem, 3.5vw, 3rem);
-  row-gap: 0.7rem;
-  padding: 2.25rem 0;
-  border-bottom: 1px solid var(--border);
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
 }
 .pain-card__x {
-  grid-column: 1;
-  grid-row: 1;
   font-size: 0.8rem;
   line-height: 1;
   color: #c25454;
 }
 .pain-card__title {
-  grid-column: 1;
-  grid-row: 2;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 580;
   line-height: 1.2;
   color: var(--text);
   text-wrap: balance;
 }
 .pain-card__desc {
-  grid-column: 2;
-  grid-row: 1 / span 2;
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 .pain-card__fix {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  align-self: start;
   display: flex;
   gap: 0.7rem;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-md);
-  background: var(--green-pale);
-  border: 1px dashed var(--green-line);
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--green-line);
 }
 .pain-card__fix span { color: var(--green-bright); }
 .pain-card__fix p { color: var(--green-deep); font-size: 0.94rem; line-height: 1.6; font-weight: 500; }
@@ -248,27 +244,22 @@
 /* ──────────────────────── PLATFORM CARDS ────────────────────── */
 .cap-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 .cap-card {
   height: 100%;
-  padding: 2rem !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-lg) !important;
-  background: #ffffff !important;
-  box-shadow: var(--shadow-card);
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  overflow: visible !important;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  transition: border-color var(--transition-base), transform var(--transition-base),
-    box-shadow var(--transition-base);
 }
-.cap-card:hover {
-  border-color: var(--green-line) !important;
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
-}
+.cap-card::before { display: none; }
 .cap-card__top {
   display: flex;
   align-items: center;
@@ -277,11 +268,7 @@
 }
 .cap-card__icon {
   display: inline-flex;
-  padding: 0.65rem;
-  border-radius: var(--radius-md);
   color: var(--green);
-  background: var(--green-pale);
-  border: 1px solid var(--green-line);
 }
 .cap-card__n { font-size: 0.7rem; color: var(--text-faint); letter-spacing: 0.14em; }
 .cap-card__title {
@@ -292,6 +279,7 @@
 }
 .cap-card__desc { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.7; flex: 1; }
 .cap-card__tags { display: flex; gap: 0.45rem; flex-wrap: wrap; padding-top: 0.4rem; }
+.cap-card__tags .tag { background: transparent; border-color: var(--border); color: var(--text-muted); }
 
 /* ─────────────────────────── TOUR ───────────────────────────── */
 .tour { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -340,7 +328,7 @@
 /* ────────────── AUTOMATION - deep green ink panel ───────────── */
 .autom__panel {
   position: relative;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 5.5rem);
   border-radius: var(--radius-xl);
   background:
     radial-gradient(ellipse 60% 70% at 100% 0%, rgba(111, 224, 172, 0.13), transparent),
@@ -354,30 +342,21 @@
 .autom__panel .section__lead { color: var(--ink-text-secondary); }
 .autom__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--ink-border);
 }
 .autom__card {
-  background: rgba(242, 248, 244, 0.04);
-  border: 1px solid var(--ink-border);
-  border-radius: var(--radius-lg);
-  padding: 1.8rem;
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  transition: background var(--transition-base), border-color var(--transition-base);
-}
-.autom__card:hover {
-  background: rgba(242, 248, 244, 0.07);
-  border-color: rgba(111, 224, 172, 0.35);
 }
 .autom__card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.6rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px dashed var(--ink-border);
+  margin-bottom: 0.4rem;
 }
 .autom__when {
   display: flex;
@@ -404,28 +383,19 @@
 }
 
 /* ─────────────────────────── TRUST ──────────────────────────── */
-.pains + .platform { padding-top: clamp(4rem, 6.5vw, 5.5rem); }
-.autom + .trust { padding-top: clamp(3rem, 5vw, 4.5rem); }
+
+
 .trust__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3rem, 5.5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 .trust__item {
-  background: #ffffff;
-  padding: 1.9rem 1.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  transition: background var(--transition-base);
+  gap: 0.75rem;
 }
-.trust__item:hover { background: var(--bg-2); }
-.trust__icon { color: var(--green); display: inline-flex; }
+.trust__icon { color: var(--green); display: inline-flex; margin-bottom: 0.4rem; }
 .trust__item h3 {
   font-family: var(--font-sans);
   font-size: 1.02rem;
@@ -435,7 +405,7 @@
 .trust__item p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; }
 
 /* ─────────────────────────── PROCESS ────────────────────────── */
-.how { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.how { background: var(--bg-2); }
 .proc {
   position: relative;
   display: grid;
@@ -657,15 +627,12 @@
   .tour__grid { grid-template-columns: 1fr; }
   .tour__copy { position: static; padding-top: 0; }
   .cap-grid { grid-template-columns: repeat(2, 1fr); }
-  .pain-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-  .pain-card__fix { grid-column: 2; grid-row: 3; }
+  .pains__grid, .trust__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .section { padding: var(--space-4xl) 0; }
   .section__head--split { grid-template-columns: 1fr; align-items: start; }
-  .cap-grid, .trust__grid, .pricing__grid, .autom__grid { grid-template-columns: 1fr; }
-  .pain-card { grid-template-columns: 1fr; grid-template-rows: none; padding: 1.75rem 0; }
-  .pain-card__x, .pain-card__title, .pain-card__desc, .pain-card__fix { grid-column: 1; grid-row: auto; }
+  .cap-grid, .trust__grid, .pains__grid, .pricing__grid, .autom__grid { grid-template-columns: 1fr; }
   .autom__grid { gap: var(--space-md); }
   .proc { grid-template-columns: 1fr; gap: var(--space-lg); }
   .proc__line { display: none; }
@@ -692,10 +659,7 @@
   .section-title { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
   .section__head { gap: 0.8rem; margin-bottom: var(--space-2xl); }
 
-  .cap-card, .trust-card, .pricing__tier {
-    padding: 1.4rem !important;
-  }
-  .autom__card { padding: 1.4rem; }
+  .cap-grid, .trust__grid, .pains__grid { gap: 3rem; }
   .hero__maker {
     position: relative;
     left: auto; bottom: auto;

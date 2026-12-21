@@ -144,7 +144,7 @@ const TourSection = () => {
   return (
     <section className="section tour" id="tour">
       <div className="container">
-        <motion.div className="section__head section__head--split" {...fadeUp}>
+        <motion.div className="section__head section__head--center" {...fadeUp}>
           <h2 className="section-title">See it for yourself.<br /><em>This is the real thing.</em></h2>
           <p className="section__lead">
             Not a mockup. Pick a section in the sidebar, or hit <b>PLAY TOUR</b> and
@@ -270,7 +270,7 @@ export default function Home({ introDone = true }) {
       {/* ───────────────────────── PAINS ──────────────────────── */}
       <section className="section pains" id="why">
         <div className="container">
-          <motion.div className="section__head section__head--wide" {...fadeUp}>
+          <motion.div className="section__head section__head--center" {...fadeUp}>
             <h2 className="section-title">Your team is fine.<br /><em>Your tools are the problem.</em></h2>
           </motion.div>
           <div className="pains__grid">
@@ -292,7 +292,7 @@ export default function Home({ introDone = true }) {
       {/* ──────────────────────── PLATFORM ────────────────────── */}
       <section className="section platform" id="platform">
         <div className="container">
-          <motion.div className="section__head section__head--split" {...fadeUp}>
+          <motion.div className="section__head section__head--center" {...fadeUp}>
             <h2 className="section-title">Six modules.<br /><em>One source of truth.</em></h2>
             <div className="section__aside">
               <p className="section__lead">
@@ -363,7 +363,7 @@ export default function Home({ introDone = true }) {
       {/* ──────────────────── SECURITY / TRUST ────────────────── */}
       <section className="section trust" id="trust">
         <div className="container">
-          <motion.div className="section__head section__head--wide" {...fadeUp}>
+          <motion.div className="section__head section__head--center" {...fadeUp}>
             <h2 className="section-title">This is your operations data.<br /><em>We take that seriously.</em></h2>
           </motion.div>
           <div className="trust__grid">
@@ -391,7 +391,7 @@ export default function Home({ introDone = true }) {
       {/* ────────────────────── HOW IT WORKS ──────────────────── */}
       <section className="section how" id="how">
         <div className="container">
-          <motion.div className="section__head" {...fadeUp}>
+          <motion.div className="section__head section__head--center" {...fadeUp}>
             <h2 className="section-title">Up and running <em>in a week.</em></h2>
           </motion.div>
           <div className="proc">
